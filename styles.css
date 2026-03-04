@@ -1,0 +1,186 @@
+/* Reset some default browser styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styling */
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+/* Navbar styling */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #333;
+    padding: 1rem 2rem;
+}
+
+.navbar .logo img {
+    width: 150px;
+    height: auto;
+}
+
+.navbar .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.navbar .nav-links li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.navbar .nav-links li a:hover {
+    color: #f39c12;
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(100vh - 80px);
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    text-align: center;
+    background-image: url('assets/BG Images/bg image.jpg');
+    background-size: cover;
+    background-position: center;
+    animation: changeBg 30s infinite;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero-content .cta {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    background-color: #f39c12;
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.hero-content .cta:hover {
+    background-color: #e67e22;
+}
+
+/* Footer */
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 1rem 0;
+}
+
+footer .social-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+footer .social-links li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+footer .social-links li a:hover {
+    color: #f39c12;
+}
+
+/* Background Change Animation */
+@keyframes changeBg {
+    0% {
+        background-image: url('assets/BG Images/bg image.jpg');
+    }
+    20% {
+        background-image: url('assets/BG Images/bg image 2.jpg');
+    }
+    40% {
+        background-image: url('assets/BG Images/bg image 3.jpg');
+    }
+    60% {
+        background-image: url('assets/BG Images/bg image 4.jpg');
+    }
+    80% {
+        background-image: url('assets/BG Images/bg image 5.jpg');
+    }
+    100% {
+        background-image: url('assets/BG Images/bg image 6.jpg');
+    }
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .navbar .nav-links {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .hero-content p {
+        font-size: 1.2rem;
+    }
+}
+/* Navbar styling */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #333;
+    padding: 1rem 2rem;
+}
+
+.navbar .logo img {
+    width: auto;        /* Maintain original aspect ratio */
+    height: 50px;       /* Set a fixed height for the logo */
+    max-width: 150px;   /* Ensure logo doesn't get too big */
+    object-fit: contain; /* Maintain the aspect ratio */
+}
+
+/* Navbar Links styling */
+.navbar .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.navbar .nav-links li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.navbar .nav-links li a:hover {
+    color: #f39c12;
+}
