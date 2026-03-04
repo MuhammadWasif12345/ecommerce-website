@@ -10,11 +10,9 @@ body {
     font-family: 'Arial', sans-serif;
     line-height: 1.6;
     color: #333;
-    background-size: cover;
-    background-position: center;
-    height: 100vh;
-    margin: 0;
-    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 /* Navbar styling */
@@ -24,17 +22,22 @@ body {
     align-items: center;
     background-color: #333;
     padding: 1rem 2rem;
+    flex-wrap: wrap;
 }
 
 .navbar .logo img {
-    width: 150px;
-    height: auto;
+    height: 50px;           /* Fixed height */
+    width: auto;             /* Maintain aspect ratio */
+    max-width: 150px;        /* Prevent oversized logo */
+    object-fit: contain;
 }
 
 .navbar .nav-links {
     list-style: none;
     display: flex;
     gap: 1.5rem;
+    flex-wrap: wrap;         /* Allow links to wrap on smaller screens */
+    justify-content: center;
 }
 
 .navbar .nav-links li a {
@@ -42,6 +45,8 @@ body {
     color: white;
     font-weight: bold;
     transition: color 0.3s;
+    padding: 0.5rem 0;       /* Add touch-friendly padding */
+    display: inline-block;
 }
 
 .navbar .nav-links li a:hover {
@@ -53,7 +58,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: calc(100vh - 80px);
+    flex: 1;                  /* Take remaining space */
     background-color: rgba(0, 0, 0, 0.6);
     color: white;
     text-align: center;
@@ -61,16 +66,21 @@ body {
     background-size: cover;
     background-position: center;
     animation: changeBg 30s infinite;
+    padding: 2rem 1rem;       /* Add padding for small screens */
 }
 
 .hero-content h1 {
     font-size: 3rem;
     margin-bottom: 1rem;
+    line-height: 1.2;
 }
 
 .hero-content p {
     font-size: 1.5rem;
     margin-bottom: 1.5rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .hero-content .cta {
@@ -93,7 +103,8 @@ footer {
     background-color: #333;
     color: white;
     text-align: center;
-    padding: 1rem 0;
+    padding: 1.5rem 1rem;
+    margin-top: auto;          /* Push to bottom if content is short */
 }
 
 footer .social-links {
@@ -102,12 +113,15 @@ footer .social-links {
     justify-content: center;
     gap: 1rem;
     margin-top: 1rem;
+    flex-wrap: wrap;
 }
 
 footer .social-links li a {
     text-decoration: none;
     color: white;
     font-weight: bold;
+    padding: 0.5rem;
+    display: inline-block;
 }
 
 footer .social-links li a:hover {
@@ -116,97 +130,70 @@ footer .social-links li a:hover {
 
 /* Background Change Animation */
 @keyframes changeBg {
-    0% {
-        background-image: url('assets/BG Images/bg image.jpg');
-    }
-    20% {
-        background-image: url('assets/BG Images/bg image 2.jpg');
-    }
-    40% {
-        background-image: url('assets/BG Images/bg image 3.jpg');
-    }
-    60% {
-        background-image: url('assets/BG Images/bg image 4.jpg');
-    }
-    80% {
-        background-image: url('assets/BG Images/bg image 5.jpg');
-    }
-    100% {
-        background-image: url('assets/BG Images/bg image 6.jpg');
-    }
+    0% { background-image: url('assets/BG Images/bg image.jpg'); }
+    20% { background-image: url('assets/BG Images/bg image 2.jpg'); }
+    40% { background-image: url('assets/BG Images/bg image 3.jpg'); }
+    60% { background-image: url('assets/BG Images/bg image 4.jpg'); }
+    80% { background-image: url('assets/BG Images/bg image 5.jpg'); }
+    100% { background-image: url('assets/BG Images/bg image 6.jpg'); }
 }
 
-/* Responsive Design */
+/* Responsive Design for tablets and phones */
 @media screen and (max-width: 768px) {
-    .navbar .nav-links {
+    .navbar {
         flex-direction: column;
-        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .navbar .logo {
+        margin-bottom: 0.5rem;
+    }
+
+    .navbar .nav-links {
+        gap: 0.8rem;
     }
 
     .hero-content h1 {
-        font-size: 2rem;
+        font-size: 2.2rem;
     }
 
     .hero-content p {
         font-size: 1.2rem;
     }
-}
-/* Navbar styling */
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #333;
-    padding: 1rem 2rem;
-}
 
-.navbar .logo img {
-    width: auto;        /* Maintain original aspect ratio */
-    height: 50px;       /* Set a fixed height for the logo */
-    max-width: 150px;   /* Ensure logo doesn't get too big */
-    object-fit: contain; /* Maintain the aspect ratio */
-}
-
-/* Navbar Links styling */
-.navbar .nav-links {
-    list-style: none;
-    display: flex;
-    gap: 1.5rem;
-}
-
-.navbar .nav-links li a {
-    text-decoration: none;
-    color: white;
-    font-weight: bold;
-    transition: color 0.3s;
-}
-
-.navbar .nav-links li a:hover {
-    color: #f39c12;
-}
-/* Base styles for desktop */
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    /* ... */
-}
-
-/* Styles for screens smaller than 768px (tablets & phones) */
-@media (max-width: 768px) {
-    .navbar {
-        flex-direction: column;
-        align-items: center;
+    footer .social-links {
+        gap: 0.5rem;
     }
-    .nav-links {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-    }
-    .hero h1 {
+}
+
+/* Extra small devices (phones under 480px) */
+@media screen and (max-width: 480px) {
+    .hero-content h1 {
         font-size: 1.8rem;
     }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .hero-content .cta {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.9rem;
+    }
+
+    .navbar .nav-links {
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+    }
+
+    .navbar .nav-links li a {
+        display: block;
+        padding: 0.5rem;
+    }
 }
+
+/* Ensure all images are responsive */
 img {
     max-width: 100%;
     height: auto;
