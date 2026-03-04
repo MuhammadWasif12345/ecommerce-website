@@ -184,3 +184,30 @@ footer .social-links li a:hover {
 .navbar .nav-links li a:hover {
     color: #f39c12;
 }
+/* Base styles for desktop */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    /* ... */
+}
+
+/* Styles for screens smaller than 768px (tablets & phones) */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: center;
+    }
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+}
+img {
+    max-width: 100%;
+    height: auto;
+}
